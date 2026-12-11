@@ -3,7 +3,6 @@ layout: page
 title: Indoor Microbiomes
 description: Investigating indoor environment microbiomes
 img: assets/img/publication_preview/scirep_nano.png
-#redirect: https://unsplash.com
 importance: 3
 category: academic
 ---
