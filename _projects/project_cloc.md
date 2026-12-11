@@ -2,7 +2,7 @@
 layout: page
 title: CLOC Study
 description: Cod Liver Oil for Prevention of COVID-19 Study
-img: assets/img/transtudien.png.jpg
+img: assets/img/transtudien.png
 importance: 2
 category: academic
 giscus_comments: true
@@ -16,5 +16,5 @@ Responsible for data management, data coordination and data analysis for Cod Liv
     </div>
 </div>
 <div class="caption">
-    This image can also have a caption. It's like magic.
+    Figure from the paper in The BMJ showing the probability of not being infected with SARS-CoV-2 during the intervention period, for participants taking cod liver oil or placebo.
 </div>
