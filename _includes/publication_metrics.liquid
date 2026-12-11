@@ -1,0 +1,51 @@
+<!-- _includes/publication_metrics.liquid -->
+{% assign metrics = site.data.publication_metrics %}
+<div class="scholar-metrics card my-4">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
+      <div>
+        <h3 class="m-0">Publication metrics</h3>
+        <small class="text-muted"
+          >Source: <a href="https://openalex.org/authors/A5046697495" target="_blank" rel="noopener">OpenAlex</a> · updated {{ metrics.query_date -}}
+        </small>
+      </div>
+      <a
+        class="btn btn-sm btn-outline-primary"
+        href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+        target="_blank"
+        rel="noopener"
+      >
+        Google Scholar profile
+      </a>
+    </div>
+
+    <div class="row">
+      <div class="col-6 col-md-3 mb-3">
+        <div class="metric">
+          <div class="metric-label">Journal papers</div>
+          <div class="metric-value">{{ metrics.papers }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="metric">
+          <div class="metric-label">Citations</div>
+          <div class="metric-value">{{ metrics.citations }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="metric">
+          <div class="metric-label">h-index</div>
+          <div class="metric-value">{{ metrics.h_index }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 mb-3">
+        <div class="metric">
+          <div class="metric-label">i10-index</div>
+          <div class="metric-value">{{ metrics.i10_index }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-muted mt-2" style="font-size:.9rem;">Coverage: {{ metrics.first_year }}–{{ metrics.last_year }}</div>
+  </div>
+</div>

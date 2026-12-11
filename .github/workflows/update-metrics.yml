@@ -1,0 +1,38 @@
+name: Update publication metrics
+
+on:
+  schedule:
+    - cron: "17 5 1 * *" # monthly, on the 1st
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # to start the deploy workflow
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Fetch metrics from OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }} # optional
+        run: python3 bin/update_metrics.py
+      # Commits pushed with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add _data/publication_metrics.yml
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update publication metrics from OpenAlex"
+          git push
+          gh workflow run deploy.yml --ref master
