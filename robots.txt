@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://annyg.github.io/sitemap.xml
+Sitemap: https://www.anythings.no/sitemap.xml
