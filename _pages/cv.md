@@ -21,7 +21,7 @@ description: PDF version of public CV.
         <div class="card text-center hoverable">
             <div class="card-body" id="academic">
                 <iframe class="cv-frame" src="/assets/pdf/CV_Nygaard_english_2023_v2_public.pdf#toolbar=0&statusbar=0&navpanes=0" title="Academic CV"></iframe>
-                <h2>Industrial CV</h2>
+                <h2>Academic CV</h2>
                 <a href="/assets/pdf/CV_Nygaard_english_2023_v2_public.pdf" class="btn btn-sm" role="button" title="Type">Download</a>
             </div>
         </div>
